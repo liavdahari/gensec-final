@@ -1,0 +1,5161 @@
+{
+  "packages": {
+    "PyPI:langflow@1.2.0": [
+      "GHSA-3645-fxcv-hqr4",
+      "GHSA-4gv9-mp8m-592r",
+      "GHSA-577h-p2hh-v4mv",
+      "GHSA-5993-7p27-66g5",
+      "GHSA-5jjf-wcvf-923w",
+      "GHSA-79ph-745m-6wxq",
+      "GHSA-7grx-3xcx-2xv5",
+      "GHSA-7hw8-6q6r-4276",
+      "GHSA-8c4j-f57c-35cf",
+      "GHSA-8qpj-27x8-pwpq",
+      "GHSA-9c59-2mvc-vfr8",
+      "GHSA-9jpj-cph8-w449",
+      "GHSA-9whx-c884-c68q",
+      "GHSA-c5cp-vx83-jhqx",
+      "GHSA-ccv6-r384-xp75",
+      "GHSA-f43r-cc68-gpx4",
+      "GHSA-g22f-v6f7-2hrh",
+      "GHSA-g2j9-7rj2-gm6c",
+      "GHSA-gh98-4phw-6fmw",
+      "GHSA-j8f7-x8jm-wmm4",
+      "GHSA-jxw3-mjmx-3pqm",
+      "GHSA-ph9w-r52h-28p7",
+      "GHSA-qrpv-q767-xqq2",
+      "GHSA-rcjh-r59h-gq37",
+      "GHSA-rf6x-r45m-xv3w",
+      "GHSA-rvqx-wpfh-mfx7",
+      "GHSA-v5ff-9q35-q26f",
+      "GHSA-v66p-f7x3-4794",
+      "GHSA-v798-mcc6-2m3m",
+      "GHSA-v8hw-mh8c-jxfc",
+      "GHSA-vwmf-pq79-vjvx",
+      "GHSA-w794-rj3p-xv45",
+      "GHSA-x223-p2gf-v735",
+      "PYSEC-2025-125",
+      "PYSEC-2025-243",
+      "PYSEC-2025-36",
+      "PYSEC-2025-78",
+      "PYSEC-2026-1522",
+      "PYSEC-2026-1524",
+      "PYSEC-2026-1525",
+      "PYSEC-2026-221",
+      "PYSEC-2026-222",
+      "PYSEC-2026-224",
+      "PYSEC-2026-242",
+      "PYSEC-2026-243",
+      "PYSEC-2026-244",
+      "PYSEC-2026-2565",
+      "PYSEC-2026-2566",
+      "PYSEC-2026-2567",
+      "PYSEC-2026-2568",
+      "PYSEC-2026-2569",
+      "PYSEC-2026-376",
+      "PYSEC-2026-377",
+      "PYSEC-2026-378",
+      "PYSEC-2026-379",
+      "PYSEC-2026-4231",
+      "PYSEC-2026-4234",
+      "PYSEC-2026-4235",
+      "PYSEC-2026-4237",
+      "PYSEC-2026-78",
+      "PYSEC-2026-79",
+      "PYSEC-2026-80",
+      "PYSEC-2026-81",
+      "PYSEC-2026-82"
+    ],
+    "PyPI:pyyaml@5.3": [
+      "GHSA-6757-jp84-gxfx",
+      "GHSA-8q59-q68h-6hv4",
+      "PYSEC-2020-96",
+      "PYSEC-2021-142"
+    ],
+    "PyPI:requests@2.19.1": [
+      "GHSA-9hjg-9r4m-mvj7",
+      "GHSA-9wx4-h78v-vm56",
+      "GHSA-gc5v-m9x4-r6x2",
+      "GHSA-j8r2-6x86-q33q",
+      "GHSA-x84v-xcm2-53pg",
+      "PYSEC-2018-28",
+      "PYSEC-2023-74",
+      "PYSEC-2026-1872",
+      "PYSEC-2026-1873",
+      "PYSEC-2026-2275"
+    ],
+    "npm:lodash@4.17.15": [
+      "GHSA-29mw-wpgm-hmr9",
+      "GHSA-35jh-r3h4-6jhm",
+      "GHSA-p6mc-m468-83gw",
+      "GHSA-r5fr-rjxr-66jc",
+      "GHSA-xxjr-mmjv-4gpg"
+    ],
+    "npm:minimist@1.2.0": [
+      "GHSA-vh95-rmgr-6w4m",
+      "GHSA-xvch-5gv4-984h"
+    ],
+    "npm:react-server-dom-webpack@19.0.0": [
+      "GHSA-2m3v-v2m8-q956",
+      "GHSA-479c-33wc-g2pg",
+      "GHSA-83fc-fqcc-2hmg",
+      "GHSA-925w-6v3x-g4j4",
+      "GHSA-fv66-9v8q-g76r",
+      "GHSA-rv78-f8rc-xrxh",
+      "GHSA-wx67-qw84-cm4g",
+      "GHSA-xqc2-xf4c-x3h3"
+    ]
+  },
+  "vulns": {
+    "GHSA-29mw-wpgm-hmr9": {
+      "id": "GHSA-29mw-wpgm-hmr9",
+      "aliases": [
+        "CVE-2020-28500"
+      ],
+      "summary": "Regular Expression Denial of Service (ReDoS) in lodash",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-28500"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/github/advisory-database/pull/6139"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/pull/5065"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-2m3v-v2m8-q956": {
+      "id": "GHSA-2m3v-v2m8-q956",
+      "aliases": [
+        "CVE-2025-55184"
+      ],
+      "summary": "Denial of Service Vulnerability in React Server Components",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-2m3v-v2m8-q956"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55184"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/facebook/react"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-35jh-r3h4-6jhm": {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "aliases": [
+        "CVE-2021-23337"
+      ],
+      "summary": "Command Injection in lodash",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "4.17.21"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+        },
+        {
+          "type": "WEB",
+          "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-3645-fxcv-hqr4": {
+      "id": "GHSA-3645-fxcv-hqr4",
+      "aliases": [
+        "CVE-2026-27966",
+        "PYSEC-2026-376"
+      ],
+      "summary": "Langflow has Remote Code Execution in CSV Agent",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.0rc2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-3645-fxcv-hqr4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27966"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/d8c6480daa17b2f2af0b5470cdf5c3d28dc9e508"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-479c-33wc-g2pg": {
+      "id": "GHSA-479c-33wc-g2pg",
+      "aliases": [
+        "CVE-2026-23869"
+      ],
+      "summary": "React Server Components have a Denial of Service Vulnerability",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.5"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-479c-33wc-g2pg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23869"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/facebook/react"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-4gv9-mp8m-592r": {
+      "id": "GHSA-4gv9-mp8m-592r",
+      "aliases": [
+        "CVE-2025-57760",
+        "PYSEC-2025-243",
+        "PYSEC-2026-1526"
+      ],
+      "summary": "Langflow Vulnerable to Privilege Escalation via CLI Superuser Creation (Post-RCE)",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-4gv9-mp8m-592r"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/9152"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/c188ec113c9ca46154ad01d0eded1754cc6bef97"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-577h-p2hh-v4mv": {
+      "id": "GHSA-577h-p2hh-v4mv",
+      "aliases": [
+        "CVE-2025-34291",
+        "PYSEC-2025-78"
+      ],
+      "summary": "Langflow CORS misconfiguration enables Account Takeover and RCE",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-34291"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/10139"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/10696"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-5993-7p27-66g5": {
+      "id": "GHSA-5993-7p27-66g5",
+      "aliases": [
+        "CVE-2025-68477",
+        "PYSEC-2026-1522"
+      ],
+      "summary": "Langflow vulnerable to Server-Side Request Forgery",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-5993-7p27-66g5"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68477"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-5jjf-wcvf-923w": {
+      "id": "GHSA-5jjf-wcvf-923w",
+      "aliases": [
+        "CVE-2026-6597",
+        "PYSEC-2026-2565"
+      ],
+      "summary": "Langflow has an Information Leak through Incomplete API Key Redaction",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6597"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/b93261c6e651f14800a4f2e4365f357b"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "LOW"
+      }
+    },
+    "GHSA-6757-jp84-gxfx": {
+      "id": "GHSA-6757-jp84-gxfx",
+      "aliases": [
+        "CVE-2020-1747",
+        "PYSEC-2020-96"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pyyaml"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "5.1b7"
+                },
+                {
+                  "fixed": "5.3.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-1747"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/github/advisory-database/pull/4942"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/yaml/pyyaml/pull/386"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-79ph-745m-6wxq": {
+      "id": "GHSA-79ph-745m-6wxq",
+      "aliases": [
+        "CVE-2026-42867",
+        "PYSEC-2026-2566"
+      ],
+      "summary": "Langflow: Path Traversal in Knowledge Bases API via Creation Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-79ph-745m-6wxq"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42867"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12337"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-7grx-3xcx-2xv5": {
+      "id": "GHSA-7grx-3xcx-2xv5",
+      "aliases": [
+        "CVE-2026-33484",
+        "PYSEC-2026-80"
+      ],
+      "summary": "langflow has Unauthenticated IDOR on Image Downloads",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7grx-3xcx-2xv5"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33484"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-7hw8-6q6r-4276": {
+      "id": "GHSA-7hw8-6q6r-4276",
+      "aliases": [
+        "CVE-2026-55423",
+        "PYSEC-2026-222"
+      ],
+      "summary": "Langflow: Logout button does not clear session",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7hw8-6q6r-4276"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55423"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/10527"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-83fc-fqcc-2hmg": {
+      "id": "GHSA-83fc-fqcc-2hmg",
+      "aliases": [
+        "CVE-2026-23864"
+      ],
+      "summary": "React Server Components have multiple Denial of Service Vulnerabilities",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0-canary-63779030-20250328"
+                },
+                {
+                  "fixed": "19.2.4"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0-canary-7130d0c6-20241212"
+                },
+                {
+                  "fixed": "19.1.5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-83fc-fqcc-2hmg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23864"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/facebook/react"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-8c4j-f57c-35cf": {
+      "id": "GHSA-8c4j-f57c-35cf",
+      "aliases": [
+        "CVE-2026-34046",
+        "PYSEC-2026-2567",
+        "PYSEC-2026-2570"
+      ],
+      "summary": "Langflow: Authenticated Users Can Read, Modify, and Delete Any Flow via Missing Ownership Check",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-8c4j-f57c-35cf"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34046"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/8956"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-8q59-q68h-6hv4": {
+      "id": "GHSA-8q59-q68h-6hv4",
+      "aliases": [
+        "CVE-2020-14343",
+        "PYSEC-2021-142"
+      ],
+      "summary": "Improper Input Validation in PyYAML",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pyyaml"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14343"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/SeldonIO/seldon-core/issues/2252"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/yaml/pyyaml/issues/420"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-8qpj-27x8-pwpq": {
+      "id": "GHSA-8qpj-27x8-pwpq",
+      "aliases": [
+        "CVE-2026-10561",
+        "PYSEC-2026-4231"
+      ],
+      "summary": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-8qpj-27x8-pwpq"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10561"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13700"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-925w-6v3x-g4j4": {
+      "id": "GHSA-925w-6v3x-g4j4",
+      "aliases": [
+        "CVE-2025-55183"
+      ],
+      "summary": "Source Code Exposure Vulnerability in React Server Components",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.3"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-925w-6v3x-g4j4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55183"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/facebook/react"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-9c59-2mvc-vfr8": {
+      "id": "GHSA-9c59-2mvc-vfr8",
+      "aliases": [
+        "CVE-2026-33760",
+        "PYSEC-2026-242"
+      ],
+      "summary": "Langflow: IDOR/BOLA in Monitor API \u2014 Missing Ownership Enforcement on 7 Endpoints ",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-9c59-2mvc-vfr8"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33760"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-9hjg-9r4m-mvj7": {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.32.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-9hjg-9r4m-mvj7"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47081"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/pull/6965"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-9jpj-cph8-w449": {
+      "id": "GHSA-9jpj-cph8-w449",
+      "aliases": [
+        "CVE-2026-6598",
+        "PYSEC-2026-2568"
+      ],
+      "summary": "Langflow: Cleartext Storage of Authentication Settings in Project Creation Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6598"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/45325f6376309a91f5017fa033a96c09c7e295e3"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/77adb3486c06c635ae4b09a3eaf90213"
+        }
+      ],
+      "database_specific": {
+        "severity": "LOW"
+      }
+    },
+    "GHSA-9whx-c884-c68q": {
+      "id": "GHSA-9whx-c884-c68q",
+      "aliases": [
+        "CVE-2026-42048",
+        "PYSEC-2026-377"
+      ],
+      "summary": "Langflow Knowledge Bases API is Vulnerable to Path Traversal",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-9whx-c884-c68q"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42048"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-9wx4-h78v-vm56": {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35195"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/pull/6655"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-c5cp-vx83-jhqx": {
+      "id": "GHSA-c5cp-vx83-jhqx",
+      "aliases": [
+        "CVE-2026-21445",
+        "PYSEC-2026-1524",
+        "PYSEC-2026-2571"
+      ],
+      "summary": "Langflow Missing Authentication on Critical API Endpoints",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-c5cp-vx83-jhqx"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21445"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/3fed9fe1b5658f2c8656dbd73508e113a96e486a"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-ccv6-r384-xp75": {
+      "id": "GHSA-ccv6-r384-xp75",
+      "aliases": [
+        "CVE-2026-55447",
+        "PYSEC-2026-378"
+      ],
+      "summary": "Langflow: BaseFileComponent-based nodes arbitrary file read with RCE exploit",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-ccv6-r384-xp75"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12945"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-f43r-cc68-gpx4": {
+      "id": "GHSA-f43r-cc68-gpx4",
+      "aliases": [
+        "CVE-2025-68478",
+        "PYSEC-2025-125"
+      ],
+      "summary": "External Control of File Name or Path in Langflow",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-f43r-cc68-gpx4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68478"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-fv66-9v8q-g76r": {
+      "id": "GHSA-fv66-9v8q-g76r",
+      "aliases": [
+        "CVE-2025-55182"
+      ],
+      "summary": "React Server Components are Vulnerable to RCE",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.2"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-fv66-9v8q-g76r"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55182"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/pull/35277"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-g22f-v6f7-2hrh": {
+      "id": "GHSA-g22f-v6f7-2hrh",
+      "aliases": [
+        "CVE-2026-0770",
+        "PYSEC-2026-1525"
+      ],
+      "summary": "Langflow affected by Remote Code Execution via validate_code() exec()",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.7.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/affix/CVE-2026-0770-PoC"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-g2j9-7rj2-gm6c": {
+      "id": "GHSA-g2j9-7rj2-gm6c",
+      "aliases": [
+        "CVE-2026-33309",
+        "PYSEC-2026-79"
+      ],
+      "summary": "Langflow has an Arbitrary File Write (RCE) via v2 API",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.2.0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-g2j9-7rj2-gm6c"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33309"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-gc5v-m9x4-r6x2": {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+      ],
+      "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.33.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-25645"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-gh98-4phw-6fmw": {
+      "id": "GHSA-gh98-4phw-6fmw",
+      "aliases": [
+        "CVE-2026-105698",
+        "PYSEC-2026-4234",
+        "PYSEC-2026-4238"
+      ],
+      "summary": "Langflow : Cross-user flow access and vertex execution via deprecated /api/v1/build/{flow_id}/vertices endpoints",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-gh98-4phw-6fmw"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105698"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13153"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-j8f7-x8jm-wmm4": {
+      "id": "GHSA-j8f7-x8jm-wmm4",
+      "aliases": [],
+      "summary": "Langflow: SSRF in URL-taking components (protection disabled by default / warn-only, not applied to RSS, SearXNG, Web Search, Home Assistant, Glean, Docling)",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:N/SC:H/SI:L/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-j8f7-x8jm-wmm4"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13016"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13395"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-j8r2-6x86-q33q": {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "summary": "Unintended leak of Proxy-Authorization header in requests",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.3.0"
+                },
+                {
+                  "fixed": "2.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32681"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-jxw3-mjmx-3pqm": {
+      "id": "GHSA-jxw3-mjmx-3pqm",
+      "aliases": [
+        "CVE-2026-9205",
+        "PYSEC-2026-4235"
+      ],
+      "summary": "Langflow: Weak Fernet Key via random.seed()",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9205"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13704"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-p6mc-m468-83gw": {
+      "id": "GHSA-p6mc-m468-83gw",
+      "aliases": [
+        "CVE-2020-8203"
+      ],
+      "summary": "Prototype Pollution in lodash",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "3.7.0"
+                },
+                {
+                  "fixed": "4.17.19"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8203"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/issues/4744"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/issues/4874"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-ph9w-r52h-28p7": {
+      "id": "GHSA-ph9w-r52h-28p7",
+      "aliases": [
+        "CVE-2026-33497",
+        "PYSEC-2026-81"
+      ],
+      "summary": "langflow: /profile_pictures/{folder_name}/{file_name} endpoint file reading",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-ph9w-r52h-28p7"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33497"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-qrpv-q767-xqq2": {
+      "id": "GHSA-qrpv-q767-xqq2",
+      "aliases": [
+        "CVE-2026-55255",
+        "PYSEC-2026-221"
+      ],
+      "summary": "Langflow: IDOR Vulnerability in `/api/v1/responses` Endpoint Allows Authenticated Attackers to Access Another User's Flow",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-qrpv-q767-xqq2"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-55255"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12832"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-r5fr-rjxr-66jc": {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "aliases": [
+        "CVE-2026-4800"
+      ],
+      "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.18.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/security/advisories/GHSA-r5fr-rjxr-66jc"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-4800"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/commit/3469357cff396a26c363f8c1b5a91dde28ba4b1c"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-rcjh-r59h-gq37": {
+      "id": "GHSA-rcjh-r59h-gq37",
+      "aliases": [
+        "CVE-2026-48520",
+        "PYSEC-2026-244"
+      ],
+      "summary": "Langflow: Unauthenticated Shareable Playground arbitrary local or S3 file read",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rcjh-r59h-gq37"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48520"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-rf6x-r45m-xv3w": {
+      "id": "GHSA-rf6x-r45m-xv3w",
+      "aliases": [
+        "CVE-2026-33053",
+        "PYSEC-2026-78"
+      ],
+      "summary": "Langflow is Missing Ownership Verification in API Key Deletion (IDOR)",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rf6x-r45m-xv3w"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/fdc1b3b1448ff3317d73d3e769a6c4a1717f74d7"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-rv78-f8rc-xrxh": {
+      "id": "GHSA-rv78-f8rc-xrxh",
+      "aliases": [
+        "CVE-2026-23870"
+      ],
+      "summary": "Facebook React has a Denial of Service Vulnerability in React Server Components",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/facebook/react/security/advisories/GHSA-rv78-f8rc-xrxh"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vercel/next.js/security/advisories/GHSA-8h8q-6873-q5fj"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/vitejs/vite-plugin-react/security/advisories/GHSA-w94c-4vhp-22gx"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-rvqx-wpfh-mfx7": {
+      "id": "GHSA-rvqx-wpfh-mfx7",
+      "aliases": [
+        "CVE-2025-3248",
+        "PYSEC-2025-36",
+        "PYSEC-2026-380"
+      ],
+      "summary": "Langflow Unauth RCE",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.3.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rvqx-wpfh-mfx7"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3248"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/6911"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-v5ff-9q35-q26f": {
+      "id": "GHSA-v5ff-9q35-q26f",
+      "aliases": [
+        "CVE-2026-48519",
+        "PYSEC-2026-243"
+      ],
+      "summary": "Langflow: Unauthenticated RCE in Shareable Playgrounds",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-v5ff-9q35-q26f"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48519"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-v66p-f7x3-4794": {
+      "id": "GHSA-v66p-f7x3-4794",
+      "aliases": [
+        "CVE-2026-6599",
+        "PYSEC-2026-2569"
+      ],
+      "summary": "Langflow vulnerable to injection",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6599"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/a909c47316b7a0948ee68c109ab747a3"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "LOW"
+      }
+    },
+    "GHSA-v798-mcc6-2m3m": {
+      "id": "GHSA-v798-mcc6-2m3m",
+      "aliases": [
+        "CVE-2026-7873"
+      ],
+      "summary": "Langflow: Code Injection Vulnerability in Code Validation Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.10.1.rc0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-7873"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13696"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/e7c33dbaade20b5295c7fa26bf83cc1ff68fba02"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-v8hw-mh8c-jxfc": {
+      "id": "GHSA-v8hw-mh8c-jxfc",
+      "aliases": [
+        "CVE-2026-33873",
+        "PYSEC-2026-82"
+      ],
+      "summary": "Langflow has Authenticated Code Execution in Agentic Assistant Validation",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-v8hw-mh8c-jxfc"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33873"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/pypa/advisory-database/tree/main/vulns/langflow/PYSEC-2026-82.yaml"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-vh95-rmgr-6w4m": {
+      "id": "GHSA-vh95-rmgr-6w4m",
+      "aliases": [
+        "CVE-2020-7598"
+      ],
+      "summary": "Prototype Pollution in minimist",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.2.1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.2.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-7598"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/minimistjs/minimist/commit/10bd4cdf49d9686d48214be9d579a9cdfda37c68"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/minimistjs/minimist/commit/38a4d1caead72ef99e824bb420a2528eec03d9ab"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "GHSA-vwmf-pq79-vjvx": {
+      "id": "GHSA-vwmf-pq79-vjvx",
+      "aliases": [
+        "CVE-2026-33017",
+        "PYSEC-2026-379"
+      ],
+      "summary": "Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/issues/12345"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-w794-rj3p-xv45": {
+      "id": "GHSA-w794-rj3p-xv45",
+      "aliases": [
+        "CVE-2026-105697",
+        "PYSEC-2026-4237",
+        "PYSEC-2026-4239",
+        "PYSEC-2026-4241"
+      ],
+      "summary": "Langflow: OS command injection (RCE) via arbitrary command in MCP stdio server configuration",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.1.2"
+                },
+                {
+                  "fixed": "1.10.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7w94-79vh-5mr2"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-w794-rj3p-xv45"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105697"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-wx67-qw84-cm4g": {
+      "id": "GHSA-wx67-qw84-cm4g",
+      "aliases": [
+        "CVE-2026-44907"
+      ],
+      "summary": "react-server-dom: Denial of Service in Server Functions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.8"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/react/react/security/advisories/GHSA-wx67-qw84-cm4g"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44907"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/react/react"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-x223-p2gf-v735": {
+      "id": "GHSA-x223-p2gf-v735",
+      "aliases": [
+        "CVE-2026-55450",
+        "PYSEC-2026-224"
+      ],
+      "summary": "Langflow: Unauthenticated file upload leads to DoS (space exhaustion) and information leak",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12831"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-x84v-xcm2-53pg": {
+      "id": "GHSA-x84v-xcm2-53pg",
+      "aliases": [
+        "CVE-2018-18074",
+        "PYSEC-2018-28"
+      ],
+      "summary": "Insufficiently Protected Credentials in Requests",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-18074"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/requests/requests/issues/4716"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/requests/requests/pull/4718"
+        }
+      ],
+      "database_specific": {
+        "severity": "HIGH"
+      }
+    },
+    "GHSA-xqc2-xf4c-x3h3": {
+      "id": "GHSA-xqc2-xf4c-x3h3",
+      "aliases": [
+        "CVE-2026-126187"
+      ],
+      "summary": "React: Unauthenticated Remote Code Execution in React Server Components",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.0.0"
+                },
+                {
+                  "fixed": "19.0.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.1.0"
+                },
+                {
+                  "fixed": "19.1.10"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.2.0"
+                },
+                {
+                  "fixed": "19.2.9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "react-server-dom-webpack"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "19.3.0"
+                },
+                {
+                  "fixed": "19.3.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/react/react/security/advisories/GHSA-xqc2-xf4c-x3h3"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/react/react/pull/37842"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/react/react/pull/37843"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-xvch-5gv4-984h": {
+      "id": "GHSA-xvch-5gv4-984h",
+      "aliases": [
+        "CVE-2021-44906"
+      ],
+      "summary": "Prototype Pollution in minimist",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.2.6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "minimist"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "0.2.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44906"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/minimistjs/minimist/issues/11"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/substack/minimist/issues/164"
+        }
+      ],
+      "database_specific": {
+        "severity": "CRITICAL"
+      }
+    },
+    "GHSA-xxjr-mmjv-4gpg": {
+      "id": "GHSA-xxjr-mmjv-4gpg",
+      "aliases": [
+        "CVE-2025-13465"
+      ],
+      "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "lodash"
+          },
+          "ranges": [
+            {
+              "type": "SEMVER",
+              "events": [
+                {
+                  "introduced": "4.0.0"
+                },
+                {
+                  "fixed": "4.17.23"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-13465"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/lodash/lodash/commit/edadd452146f7e4bad4ea684e955708931d84d81"
+        }
+      ],
+      "database_specific": {
+        "severity": "MODERATE"
+      }
+    },
+    "PYSEC-2018-28": {
+      "id": "PYSEC-2018-28",
+      "aliases": [
+        "CVE-2018-18074",
+        "GHSA-x84v-xcm2-53pg"
+      ],
+      "summary": "",
+      "severity": [],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.20.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/requests/requests/pull/4718"
+        },
+        {
+          "type": "REPORT",
+          "url": "https://github.com/requests/requests/issues/4716"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/requests/requests/commit/c45d7c49ea75133e52ab22a8e9e13173938e36ff"
+        }
+      ],
+      "details": "The Requests package before 2.20.0 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remote attackers to discover credentials by sniffing the network."
+    },
+    "PYSEC-2020-96": {
+      "id": "PYSEC-2020-96",
+      "aliases": [
+        "CVE-2020-1747",
+        "GHSA-6757-jp84-gxfx"
+      ],
+      "summary": "",
+      "severity": [],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pyyaml"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "5.1"
+                },
+                {
+                  "fixed": "5.3.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "REPORT",
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1747"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/yaml/pyyaml/pull/386"
+        },
+        {
+          "type": "WEB",
+          "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/WORRFHPQVAFKKXXWLSSW6XKUYLWM6CSH/"
+        }
+      ],
+      "details": "A vulnerability was discovered in the PyYAML library in versions before 5.3.1, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. An attacker could use this flaw to execute arbitrary code on the system by ab"
+    },
+    "PYSEC-2021-142": {
+      "id": "PYSEC-2021-142",
+      "aliases": [
+        "CVE-2020-14343",
+        "GHSA-8q59-q68h-6hv4"
+      ],
+      "summary": "",
+      "severity": [],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "pyyaml"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "5.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "REPORT",
+          "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1860466"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/advisories/GHSA-8q59-q68h-6hv4"
+        }
+      ],
+      "details": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. This flaw allows an attacker to execute arbitrary code on the system by abusing"
+    },
+    "PYSEC-2023-74": {
+      "id": "PYSEC-2023-74",
+      "aliases": [
+        "CVE-2023-32681",
+        "GHSA-j8r2-6x86-q33q"
+      ],
+      "summary": "",
+      "severity": [],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "2.3.0"
+                },
+                {
+                  "fixed": "2.31.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-j8r2-6x86-q33q"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/releases/tag/v2.31.0"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/psf/requests/commit/74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5"
+        }
+      ],
+      "details": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to f"
+    },
+    "PYSEC-2025-125": {
+      "id": "PYSEC-2025-125",
+      "aliases": [
+        "CVE-2025-68478",
+        "GHSA-f43r-cc68-gpx4"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-f43r-cc68-gpx4"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to version 1.7.0, if an arbitrary path is specified in the request body's `fs_path`, the server serializes the Flow object into JSON and creates/overwrites a file at that path. There is no path restriction, normalization, or allowed directory enforcement, so absolute paths (e.g., /etc/poc.txt) are interpreted as i"
+    },
+    "PYSEC-2025-243": {
+      "id": "PYSEC-2025-243",
+      "aliases": [
+        "CVE-2025-57760",
+        "GHSA-4gv9-mp8m-592r",
+        "PYSEC-2026-1526"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.5.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-4gv9-mp8m-592r"
+        },
+        {
+          "type": "FIX",
+          "url": "http://github.com/langflow-ai/langflow/pull/9152"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/commit/c188ec113c9ca46154ad01d0eded1754cc6bef97"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. A privilege escalation vulnerability exists in Langflow containers where an authenticated user with RCE access can invoke the internal CLI command langflow superuser to create a new administrative user. This results in full superuser access, even if the user initially registered through the UI as a regular (non-admin) a"
+    },
+    "PYSEC-2025-36": {
+      "id": "PYSEC-2025-36",
+      "aliases": [
+        "CVE-2025-3248",
+        "GHSA-rvqx-wpfh-mfx7",
+        "PYSEC-2026-380"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.3.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://www.horizon3.ai/attack-research/disclosures/unsafe-at-any-speed-abusing-python-exec-for-unauth-rce-in-langflow-ai/"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/pull/6911"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/releases/tag/1.3.0"
+        }
+      ],
+      "details": "Langflow versions prior to 1.3.0 are susceptible to code injection in \nthe /api/v1/validate/code endpoint. A remote and unauthenticated attacker can send crafted HTTP requests to execute arbitrary\ncode."
+    },
+    "PYSEC-2025-78": {
+      "id": "PYSEC-2025-78",
+      "aliases": [
+        "CVE-2025-34291",
+        "GHSA-577h-p2hh-v4mv"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://www.vulncheck.com/advisories/langflow-cors-misconfiguration-to-token-hijack-and-rce"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        },
+        {
+          "type": "EVIDENCE",
+          "url": "https://www.obsidiansecurity.com/blog/cve-2025-34291-critical-account-takeover-and-rce-vulnerability-in-the-langflow-ai-agent-workflow-platform"
+        }
+      ],
+      "details": "Langflow versions up to and including 1.6.9 contain a chained vulnerability that enables account takeover and remote code execution. An overly permissive CORS configuration (allow_origins='*' with allow_credentials=True) combined with a refresh token cookie configured as SameSite=None allows a malicious webpage to perform cross-origin requests that include credentials and successfully call the ref"
+    },
+    "PYSEC-2026-1522": {
+      "id": "PYSEC-2026-1522",
+      "aliases": [
+        "CVE-2025-68477",
+        "GHSA-5993-7p27-66g5"
+      ],
+      "summary": "Langflow vulnerable to Server-Side Request Forgery",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-5993-7p27-66g5"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-68477"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-1524": {
+      "id": "PYSEC-2026-1524",
+      "aliases": [
+        "CVE-2026-21445",
+        "GHSA-c5cp-vx83-jhqx",
+        "PYSEC-2026-2571"
+      ],
+      "summary": "Langflow Missing Authentication on Critical API Endpoints",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-c5cp-vx83-jhqx"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-21445"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/3fed9fe1b5658f2c8656dbd73508e113a96e486a"
+        }
+      ]
+    },
+    "PYSEC-2026-1525": {
+      "id": "PYSEC-2026-1525",
+      "aliases": [
+        "CVE-2026-0770",
+        "GHSA-g22f-v6f7-2hrh"
+      ],
+      "summary": "Langflow affected by Remote Code Execution via validate_code() exec()",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.7.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0770"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/affix/CVE-2026-0770-PoC"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-1872": {
+      "id": "PYSEC-2026-1872",
+      "aliases": [
+        "CVE-2024-47081",
+        "GHSA-9hjg-9r4m-mvj7"
+      ],
+      "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.32.4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-9hjg-9r4m-mvj7"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47081"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/pull/6965"
+        }
+      ]
+    },
+    "PYSEC-2026-1873": {
+      "id": "PYSEC-2026-1873",
+      "aliases": [
+        "CVE-2024-35195",
+        "GHSA-9wx4-h78v-vm56"
+      ],
+      "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.32.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-9wx4-h78v-vm56"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35195"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/psf/requests/pull/6655"
+        }
+      ]
+    },
+    "PYSEC-2026-221": {
+      "id": "PYSEC-2026-221",
+      "aliases": [
+        "CVE-2026-55255",
+        "GHSA-qrpv-q767-xqq2"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/pull/12832"
+        },
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-qrpv-q767-xqq2"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.9.2, an Insecure Direct Object Reference (IDOR) vulnerability in /api/v1/responses endpoint allows an authenticated attacker to execute any flow belonging to another user by specifying the victim's flow ID in the request. This vulnerability is fixed in 1.9.2."
+    },
+    "PYSEC-2026-222": {
+      "id": "PYSEC-2026-222",
+      "aliases": [
+        "CVE-2026-55423",
+        "GHSA-7hw8-6q6r-4276"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "REPORT",
+          "url": "https://github.com/langflow-ai/langflow/pull/10528"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/pull/10527"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7hw8-6q6r-4276"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.7.0, the logout button does not clear the session. The previous user stays logged in unless another user explicitly logs in. This vulnerability is fixed in 1.7.0."
+    },
+    "PYSEC-2026-224": {
+      "id": "PYSEC-2026-224",
+      "aliases": [
+        "CVE-2026-55450",
+        "GHSA-x223-p2gf-v735"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/pull/12831"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-x223-p2gf-v735"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.9.1, unauthenticated users can upload any amount of data to the server without any limitations. No need for any prior knowledge, only network access to Langflow. This can lead to space exhaustion on the server. In addition, in the response, the absolute path of the uploaded file is reported to the attacker, w"
+    },
+    "PYSEC-2026-2275": {
+      "id": "PYSEC-2026-2275",
+      "aliases": [
+        "CVE-2026-25645",
+        "GHSA-gc5v-m9x4-r6x2"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "requests"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "2.33.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/psf/requests/releases/tag/v2.33.0"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2"
+        },
+        {
+          "type": "FIX",
+          "url": "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7"
+        }
+      ],
+      "details": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded i"
+    },
+    "PYSEC-2026-242": {
+      "id": "PYSEC-2026-242",
+      "aliases": [
+        "CVE-2026-33760",
+        "GHSA-9c59-2mvc-vfr8"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-9c59-2mvc-vfr8"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.9.0, Langflow's /api/v1/monitor router exposes 7 endpoints that perform read, write, and delete operations on user-owned resources \u2014 messages, sessions, build artifacts, and LLM transaction logs \u2014 without verifying that the authenticated requester owns the targeted resource. Any authenticated user can read, m"
+    },
+    "PYSEC-2026-243": {
+      "id": "PYSEC-2026-243",
+      "aliases": [
+        "CVE-2026-48519",
+        "GHSA-v5ff-9q35-q26f"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-v5ff-9q35-q26f"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.9.2, the \"Shareable Playground\" (or \"Public Flows\" in code) contains a critical RCE vulnerability. Shareable Playground feature works by enabling the execution of workflows by unauthenticated users, by accessing a link. Specifically, it enables the route /api/v1/build_public_tmp to execute any public flow, gi"
+    },
+    "PYSEC-2026-244": {
+      "id": "PYSEC-2026-244",
+      "aliases": [
+        "CVE-2026-48520",
+        "GHSA-rcjh-r59h-gq37"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rcjh-r59h-gq37"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to 1.10.0, the \"Shareable Playground\" (or \"Public Flows\" in code) contains a potential arbitrary file-read vulnerability, depending on the exact flow configuration used. By making a flow public, public execution of the flow is allowed. The execution request can contain a list of files that gets read by Langflow an"
+    },
+    "PYSEC-2026-2565": {
+      "id": "PYSEC-2026-2565",
+      "aliases": [
+        "CVE-2026-6597",
+        "GHSA-5jjf-wcvf-923w"
+      ],
+      "summary": "Langflow has an Information Leak through Incomplete API Key Redaction",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6597"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/b93261c6e651f14800a4f2e4365f357b"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-2566": {
+      "id": "PYSEC-2026-2566",
+      "aliases": [
+        "CVE-2026-42867",
+        "GHSA-79ph-745m-6wxq"
+      ],
+      "summary": "Langflow: Path Traversal in Knowledge Bases API via Creation Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-79ph-745m-6wxq"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12337"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-2567": {
+      "id": "PYSEC-2026-2567",
+      "aliases": [
+        "CVE-2026-34046",
+        "GHSA-8c4j-f57c-35cf",
+        "PYSEC-2026-2570"
+      ],
+      "summary": "Langflow: Authenticated Users Can Read, Modify, and Delete Any Flow via Missing Ownership Check",
+      "severity": [
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.5.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-8c4j-f57c-35cf"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34046"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/8956"
+        }
+      ]
+    },
+    "PYSEC-2026-2568": {
+      "id": "PYSEC-2026-2568",
+      "aliases": [
+        "CVE-2026-6598",
+        "GHSA-9jpj-cph8-w449"
+      ],
+      "summary": "Langflow: Cleartext Storage of Authentication Settings in Project Creation Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6598"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/45325f6376309a91f5017fa033a96c09c7e295e3"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/77adb3486c06c635ae4b09a3eaf90213"
+        }
+      ]
+    },
+    "PYSEC-2026-2569": {
+      "id": "PYSEC-2026-2569",
+      "aliases": [
+        "CVE-2026-6599",
+        "GHSA-v66p-f7x3-4794"
+      ],
+      "summary": "Langflow vulnerable to injection",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6599"
+        },
+        {
+          "type": "WEB",
+          "url": "https://gist.github.com/chenhouser2025/a909c47316b7a0948ee68c109ab747a3"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-376": {
+      "id": "PYSEC-2026-376",
+      "aliases": [
+        "CVE-2026-27966",
+        "GHSA-3645-fxcv-hqr4"
+      ],
+      "summary": "Langflow has Remote Code Execution in CSV Agent",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "last_affected": "1.8.0rc2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-3645-fxcv-hqr4"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27966"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/commit/d8c6480daa17b2f2af0b5470cdf5c3d28dc9e508"
+        }
+      ]
+    },
+    "PYSEC-2026-377": {
+      "id": "PYSEC-2026-377",
+      "aliases": [
+        "CVE-2026-42048",
+        "GHSA-9whx-c884-c68q"
+      ],
+      "summary": "Langflow Knowledge Bases API is Vulnerable to Path Traversal",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-9whx-c884-c68q"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42048"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-378": {
+      "id": "PYSEC-2026-378",
+      "aliases": [
+        "CVE-2026-55447",
+        "GHSA-ccv6-r384-xp75"
+      ],
+      "summary": "Langflow: BaseFileComponent-based nodes arbitrary file read with RCE exploit",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.2"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-ccv6-r384-xp75"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/12945"
+        },
+        {
+          "type": "PACKAGE",
+          "url": "https://github.com/langflow-ai/langflow"
+        }
+      ]
+    },
+    "PYSEC-2026-379": {
+      "id": "PYSEC-2026-379",
+      "aliases": [
+        "CVE-2026-33017",
+        "GHSA-vwmf-pq79-vjvx"
+      ],
+      "summary": "Unauthenticated Remote Code Execution in Langflow via Public Flow Build Endpoint",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:L/E:A"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-vwmf-pq79-vjvx"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33017"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/issues/12345"
+        }
+      ]
+    },
+    "PYSEC-2026-4231": {
+      "id": "PYSEC-2026-4231",
+      "aliases": [
+        "CVE-2026-10561",
+        "GHSA-8qpj-27x8-pwpq"
+      ],
+      "summary": "Langflow: PythonREPLComponent executes unsandboxed Python code, enabling authenticated RCE and privilege escalation",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-8qpj-27x8-pwpq"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-10561"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13700"
+        }
+      ]
+    },
+    "PYSEC-2026-4234": {
+      "id": "PYSEC-2026-4234",
+      "aliases": [
+        "CVE-2026-105698",
+        "GHSA-gh98-4phw-6fmw",
+        "PYSEC-2026-4238"
+      ],
+      "summary": "Langflow : Cross-user flow access and vertex execution via deprecated /api/v1/build/{flow_id}/vertices endpoints",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-gh98-4phw-6fmw"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105698"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13153"
+        }
+      ]
+    },
+    "PYSEC-2026-4235": {
+      "id": "PYSEC-2026-4235",
+      "aliases": [
+        "CVE-2026-9205",
+        "GHSA-jxw3-mjmx-3pqm"
+      ],
+      "summary": "Langflow: Weak Fernet Key via random.seed()",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.10.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-jxw3-mjmx-3pqm"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9205"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/pull/13704"
+        }
+      ]
+    },
+    "PYSEC-2026-4237": {
+      "id": "PYSEC-2026-4237",
+      "aliases": [
+        "CVE-2026-105697",
+        "GHSA-w794-rj3p-xv45",
+        "PYSEC-2026-4239",
+        "PYSEC-2026-4241"
+      ],
+      "summary": "Langflow: OS command injection (RCE) via arbitrary command in MCP stdio server configuration",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.1.2"
+                },
+                {
+                  "fixed": "1.10.3"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7w94-79vh-5mr2"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-w794-rj3p-xv45"
+        },
+        {
+          "type": "ADVISORY",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105697"
+        }
+      ]
+    },
+    "PYSEC-2026-78": {
+      "id": "PYSEC-2026-78",
+      "aliases": [
+        "CVE-2026-33053",
+        "GHSA-rf6x-r45m-xv3w"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "ADVISORY",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-rf6x-r45m-xv3w"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. In versions prior to 1.9.0, the delete_api_key_route() endpoint accepts an api_key_id path parameter and deletes it with only a generic authentication check (get_current_active_user dependency). However, the delete_api_key() CRUD function does NOT verify that the API key belongs to the current user before deletion."
+    },
+    "PYSEC-2026-79": {
+      "id": "PYSEC-2026-79",
+      "aliases": [
+        "CVE-2026-33309",
+        "GHSA-g2j9-7rj2-gm6c"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.2.0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-g2j9-7rj2-gm6c"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Versions 1.2.0 through 1.8.1 have a bypass of the patch for CVE-2025-68478 (External Control of File Name), leading to the root architectural issue within `LocalStorageService` remaining unresolved. Because the underlying storage layer lacks boundary containment checks, the system relies entirely on the HTTP-layer `Vali"
+    },
+    "PYSEC-2026-80": {
+      "id": "PYSEC-2026-80",
+      "aliases": [
+        "CVE-2026-33484",
+        "GHSA-7grx-3xcx-2xv5"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "1.0.0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-7grx-3xcx-2xv5"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. In versions 1.0.0 through 1.8.1, the `/api/v1/files/images/{flow_id}/{file_name}` endpoint serves image files without any authentication or ownership check. Any unauthenticated request with a known flow_id and file_name returns the image with HTTP 200. In a multi-tenant deployment, any attacker who can discover or guess"
+    },
+    "PYSEC-2026-81": {
+      "id": "PYSEC-2026-81",
+      "aliases": [
+        "CVE-2026-33497",
+        "GHSA-ph9w-r52h-28p7"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.7.1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "EVIDENCE",
+          "url": "https://github.com/langflow-ai/langflow/security/advisories/GHSA-ph9w-r52h-28p7"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to version 1.7.1, in the download_profile_picture function of the /profile_pictures/{folder_name}/{file_name} endpoint, the folder_name and file_name parameters are not strictly filtered, which allows the secret_key to be read across directories. Version 1.7.1 contains a patch."
+    },
+    "PYSEC-2026-82": {
+      "id": "PYSEC-2026-82",
+      "aliases": [
+        "CVE-2026-33873",
+        "GHSA-v8hw-mh8c-jxfc"
+      ],
+      "summary": "",
+      "severity": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "affected": [
+        {
+          "package": {
+            "ecosystem": "PyPI",
+            "name": "langflow"
+          },
+          "ranges": [
+            {
+              "type": "ECOSYSTEM",
+              "events": [
+                {
+                  "introduced": "0"
+                },
+                {
+                  "fixed": "1.9.0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/blob/f7f4d1e70ba5eecd18162ec96f3571c2cfbcd1fc/src/backend/base/langflow/agentic/api/router.py#L252-L297"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/blob/f7f4d1e70ba5eecd18162ec96f3571c2cfbcd1fc/src/backend/base/langflow/agentic/api/schemas.py#L20-L31"
+        },
+        {
+          "type": "WEB",
+          "url": "https://github.com/langflow-ai/langflow/blob/f7f4d1e70ba5eecd18162ec96f3571c2cfbcd1fc/src/backend/base/langflow/agentic/helpers/code_extraction.py#L11-L53"
+        }
+      ],
+      "details": "Langflow is a tool for building and deploying AI-powered agents and workflows. Prior to version 1.9.0, the Agentic Assistant feature in Langflow executes LLM-generated Python code during its validation phase. Although this phase appears intended to validate generated component code, the implementation reaches dynamic execution sinks and instantiates the generated class server-side. In deployments "
+    }
+  }
+}
