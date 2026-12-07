@@ -1,0 +1,11 @@
+.env
+.venv/
+env/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.DS_Store
+.folio/
+~$*
+prompts.txt
