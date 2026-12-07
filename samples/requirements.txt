@@ -1,0 +1,6 @@
+# Deliberately vulnerable versions for testing. Do NOT install.
+langflow==1.2.0
+PyYAML==5.3
+requests==2.19.1
+# Not pinned: the parser should report this line as skipped.
+flask>=2.0
