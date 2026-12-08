@@ -3,8 +3,9 @@
 Strictly grounds reasoning in parsed manifest metadata and OSV/CVE records:
 every claim cites retrieved `[OSV/CVE/GHSA ID]` tags and only recommends
 fixed versions present in advisory data. Supports live Google Gemini synthesis
-via `GEMINI_API_KEY` (loaded from `.env`, never hardcoded) and automatically
-falls back to a deterministic offline heuristic engine when unavailable.
+via `GEMINI_API_KEY` (loaded from `.env`, never hardcoded) or Google Cloud
+Vertex AI Application Default Credentials (ADC), and automatically falls back
+to a deterministic offline heuristic engine when unavailable.
 """
 
 import argparse
@@ -28,6 +29,9 @@ except ImportError:  # pragma: no cover - offline fallback still works
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+DEFAULT_VERTEX_MODEL = os.environ.get("GOOGLE_MODEL") or os.environ.get("VERTEX_GEMINI_MODEL") or "gemini-2.5-flash"
+DEFAULT_VERTEX_PROJECT = "gensec-liav-dahari"
+DEFAULT_VERTEX_LOCATION = "us-central1"
 
 PRIORITY_ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "None": 4}
 SEVERITY_TO_PRIORITY = {
@@ -400,15 +404,83 @@ def render_offline_report(summary, prioritized_findings, upgrade_commands, skipp
     return "\n".join(lines)
 
 
+def _load_dotenv_files():
+    """Load optional `.env` files without overriding existing shell env vars."""
+    if load_dotenv is not None:
+        load_dotenv(BASE_DIR / ".env", override=False)
+        load_dotenv(BASE_DIR.parent / ".env", override=False)
+
+
 def _load_api_key(api_key=None):
     """Load `GEMINI_API_KEY` from explicit argument, `.env`, or environment."""
     if api_key:
         return api_key.strip()
-    if load_dotenv is not None:
-        load_dotenv(BASE_DIR / ".env", override=False)
-        load_dotenv(BASE_DIR.parent / ".env", override=False)
+    _load_dotenv_files()
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
     return key.strip() or None
+
+
+def _read_gcloud_default_project(gcloud_dir):
+    """Read `[core] project` from gcloud's default config file if present."""
+    cfg_path = Path(gcloud_dir) / "configurations" / "config_default"
+    if not cfg_path.is_file():
+        return None
+    try:
+        for line in cfg_path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r"^\s*project\s*=\s*(\S+)\s*$", line)
+            if match:
+                return match.group(1)
+    except OSError:
+        pass
+    return None
+
+
+def _load_vertex_config():
+    """Load Vertex AI ADC credentials, project, and location when configured.
+
+    Avoids slow GCE metadata server probes on non-GCP machines by checking for
+    local ADC credential files or explicit `GOOGLE_GENAI_USE_VERTEXAI` first.
+    """
+    _load_dotenv_files()
+    use_vertex_flag = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+    )
+    creds_env = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+    gcloud_dir = Path(os.environ.get("CLOUDSDK_CONFIG") or (Path.home() / ".config" / "gcloud"))
+    adc_file = gcloud_dir / "application_default_credentials.json"
+    has_local_adc = (bool(creds_env) and Path(creds_env).is_file()) or adc_file.is_file()
+
+    if not use_vertex_flag and not has_local_adc:
+        return None
+
+    try:
+        import google.auth
+    except ImportError:
+        return None
+
+    try:
+        creds, detected_project = google.auth.default(
+            scopes=["https://www.googleapis.com/auth/cloud-platform"]
+        )
+    except Exception:
+        return None
+
+    project = (
+        os.environ.get("GOOGLE_CLOUD_PROJECT")
+        or os.environ.get("GCLOUD_PROJECT")
+        or os.environ.get("VERTEXAI_PROJECT")
+        or detected_project
+        or _read_gcloud_default_project(gcloud_dir)
+        or DEFAULT_VERTEX_PROJECT
+    ).strip()
+    location = (
+        os.environ.get("GOOGLE_CLOUD_LOCATION")
+        or os.environ.get("VERTEXAI_LOCATION")
+        or DEFAULT_VERTEX_LOCATION
+    ).strip()
+    return {"credentials": creds, "project": project, "location": location}
 
 
 def _build_gemini_prompt(manifest_path, summary, prioritized_findings, upgrade_commands, skipped_warnings, findings):
@@ -461,7 +533,7 @@ def triage_dependencies(
     manifest_path=None,
     offline=False,
     api_key=None,
-    model_name=DEFAULT_GEMINI_MODEL,
+    model_name=None,
 ):
     """Analyze OSV findings and produce a grounded, prioritized triage report."""
     assessed = [assess_package_risk(item) for item in findings]
@@ -495,7 +567,26 @@ def triage_dependencies(
     upgrade_commands = _build_upgrade_commands(assessed)
     skipped_warnings = _build_skipped_warnings(skipped)
 
-    effective_key = None if offline else _load_api_key(api_key)
+    effective_key = None
+    vertex_cfg = None
+    if not offline:
+        _load_dotenv_files()
+        use_vertex_env = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+        )
+        if api_key:
+            effective_key = api_key.strip()
+        elif use_vertex_env:
+            vertex_cfg = _load_vertex_config()
+            if vertex_cfg is None:
+                effective_key = _load_api_key()
+        else:
+            effective_key = _load_api_key()
+            if not effective_key:
+                vertex_cfg = _load_vertex_config()
+
     mode = "offline_heuristic"
     used_model = None
     notice = None
@@ -503,21 +594,44 @@ def triage_dependencies(
 
     if offline:
         notice = "Offline mode enabled; executed deterministic heuristic triage engine."
-    elif not effective_key:
-        notice = "GEMINI_API_KEY not configured; fell back to deterministic offline heuristic engine."
+    elif not effective_key and vertex_cfg is None:
+        notice = (
+            "Neither GEMINI_API_KEY nor Google Cloud ADC credentials configured; "
+            "fell back to deterministic offline heuristic engine."
+        )
     elif genai is None or types is None:
         notice = "google-genai package unavailable; fell back to deterministic offline heuristic engine."
     else:
         prompt = _build_gemini_prompt(
             manifest_path, summary, assessed, upgrade_commands, skipped_warnings, findings
         )
-        try:
-            client = genai.Client(
-                api_key=effective_key,
-                http_options=types.HttpOptions(timeout=30000),
+        if vertex_cfg is not None:
+            selected_model = (
+                model_name
+                or os.environ.get("GOOGLE_MODEL")
+                or os.environ.get("GEMINI_MODEL")
+                or DEFAULT_VERTEX_MODEL
             )
+            client_kwargs = {
+                "vertexai": True,
+                "credentials": vertex_cfg["credentials"],
+                "project": vertex_cfg["project"],
+                "location": vertex_cfg["location"],
+                "http_options": types.HttpOptions(timeout=30000),
+            }
+            target_mode = "vertexai"
+        else:
+            selected_model = model_name or os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+            client_kwargs = {
+                "api_key": effective_key,
+                "http_options": types.HttpOptions(timeout=30000),
+            }
+            target_mode = "gemini"
+
+        try:
+            client = genai.Client(**client_kwargs)
             response = client.models.generate_content(
-                model=model_name,
+                model=selected_model,
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     temperature=0.1,
@@ -537,8 +651,8 @@ def triage_dependencies(
                 )
 
             report_markdown = candidate_text
-            mode = "gemini"
-            used_model = model_name
+            mode = target_mode
+            used_model = selected_model
         except Exception as exc:
             notice = f"Gemini synthesis unavailable ({str(exc)[:120]}); fell back to offline heuristic engine."
 
@@ -565,7 +679,11 @@ def _build_arg_parser():
     parser.add_argument("manifest", help="Path to requirements.txt or package-lock.json")
     parser.add_argument("--offline", action="store_true", help="Use offline OSV cache and deterministic heuristic triage")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Emit full structured JSON output")
-    parser.add_argument("--model", default=DEFAULT_GEMINI_MODEL, help="Gemini model name")
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Gemini model name (defaults by backend: gemini-flash-lite-latest or gemini-2.5-flash)",
+    )
     return parser
 
 

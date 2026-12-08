@@ -213,8 +213,12 @@ class TestTriageAndPipeline(unittest.TestCase):
     def test_offline_triage_grounding_and_sections(self):
         pkgs, skipped = dp.parse_dependency_file(FINAL_DIR / "samples" / "requirements.txt")
         findings = vl.lookup_packages(pkgs, offline=True)
-        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "", "GOOGLE_API_KEY": ""}, clear=False):
-            with mock.patch.object(ta, "load_dotenv", None):
+        with mock.patch.dict(
+            os.environ,
+            {"GEMINI_API_KEY": "", "GOOGLE_API_KEY": "", "GOOGLE_GENAI_USE_VERTEXAI": ""},
+            clear=False,
+        ):
+            with mock.patch.object(ta, "load_dotenv", None), mock.patch.object(ta, "_load_vertex_config", return_value=None):
                 result = ta.triage_dependencies(
                     findings,
                     skipped=skipped,
@@ -312,6 +316,85 @@ class TestTriageAndPipeline(unittest.TestCase):
         self.assertEqual(result["mode"], "gemini")
         self.assertTrue(result["grounding"]["grounding_passed"])
         self.assertIn("CVE-2025-55182", result["grounding"]["cited_ids"])
+
+    def test_mocked_vertexai_adc_succeeds(self):
+        pkgs, skipped = dp.parse_dependency_file(FINAL_DIR / "samples" / "package-lock.json")
+        findings = vl.lookup_packages(pkgs, offline=True)
+
+        fake_creds = object()
+        fake_client = mock.MagicMock()
+        fake_client.models.generate_content.return_value = SimpleNamespace(
+            text=(
+                "## 1. Executive Risk Summary\nCritical risk.\n"
+                "## 2. Prioritized Package Findings\n"
+                "- react-server-dom-webpack@19.0.0 [CVE-2025-55182] -> 19.3.1\n"
+                "- minimist@1.2.0 [CVE-2021-44906] -> 1.2.6\n"
+                "- lodash@4.17.15 [CVE-2026-4800] -> 4.18.0\n"
+                "## 3. Recommended Safe Upgrade Commands\n"
+                "npm install react-server-dom-webpack@19.3.1 minimist@1.2.6 lodash@4.18.0\n"
+                "## 4. Skipped/Unpinned Package Warnings\nNone.\n"
+            )
+        )
+        fake_genai = SimpleNamespace(Client=mock.MagicMock(return_value=fake_client))
+        fake_types = SimpleNamespace(
+            HttpOptions=mock.MagicMock(return_value=object()),
+            AutomaticFunctionCallingConfig=mock.MagicMock(return_value=object()),
+            GenerateContentConfig=mock.MagicMock(return_value=object()),
+        )
+        vertex_cfg = {"credentials": fake_creds, "project": "gensec-liav-dahari", "location": "us-central1"}
+
+        with mock.patch.dict(
+            os.environ,
+            {"GEMINI_API_KEY": "", "GOOGLE_API_KEY": "", "GOOGLE_GENAI_USE_VERTEXAI": ""},
+            clear=False,
+        ):
+            with (
+                mock.patch.object(ta, "load_dotenv", None),
+                mock.patch.object(ta, "_load_vertex_config", return_value=vertex_cfg),
+                mock.patch.object(ta, "genai", fake_genai),
+                mock.patch.object(ta, "types", fake_types),
+            ):
+                result = ta.triage_dependencies(findings, skipped=skipped)
+
+        self.assertEqual(result["mode"], "vertexai")
+        self.assertEqual(result["model"], ta.DEFAULT_VERTEX_MODEL)
+        self.assertTrue(result["grounding"]["grounding_passed"])
+        call_kwargs = fake_genai.Client.call_args.kwargs
+        self.assertTrue(call_kwargs["vertexai"])
+        self.assertIs(call_kwargs["credentials"], fake_creds)
+        self.assertEqual(call_kwargs["project"], "gensec-liav-dahari")
+        self.assertEqual(call_kwargs["location"], "us-central1")
+
+    def test_vertexai_adc_detection_with_gcloud_file(self):
+        fake_creds = object()
+        with tempfile.TemporaryDirectory() as tmp:
+            gcloud_dir = Path(tmp)
+            (gcloud_dir / "application_default_credentials.json").write_text("{}", encoding="utf-8")
+            (gcloud_dir / "configurations").mkdir()
+            (gcloud_dir / "configurations" / "config_default").write_text(
+                "[core]\nproject = custom-gcp-proj\n",
+                encoding="utf-8",
+            )
+            with mock.patch.dict(
+                os.environ,
+                {
+                    "CLOUDSDK_CONFIG": str(gcloud_dir),
+                    "GOOGLE_CLOUD_PROJECT": "",
+                    "GCLOUD_PROJECT": "",
+                    "VERTEXAI_PROJECT": "",
+                    "GOOGLE_CLOUD_LOCATION": "",
+                    "GOOGLE_APPLICATION_CREDENTIALS": "",
+                    "GOOGLE_GENAI_USE_VERTEXAI": "",
+                },
+                clear=False,
+            ):
+                with mock.patch.object(ta, "load_dotenv", None), mock.patch("google.auth.default", return_value=(fake_creds, None)):
+                    cfg = ta._load_vertex_config()
+
+        self.assertIsNotNone(cfg)
+        self.assertIs(cfg["credentials"], fake_creds)
+        self.assertEqual(cfg["project"], "custom-gcp-proj")
+        self.assertEqual(cfg["location"], "us-central1")
 
     def test_end_to_end_cli_exports_markdown_and_json(self):
         with tempfile.TemporaryDirectory() as tmp:

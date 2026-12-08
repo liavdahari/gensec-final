@@ -39,7 +39,7 @@ An automated dependency vulnerability scanner and AI-powered remediation triage 
 ### Core Modules
 - `dependency_parser.py`: Extracts exact `==` pinned PyPI requirements and npm `lockfileVersion` 2/3 packages (skipping root and `link` entries, resolving nested `node_modules/` and aliases, deduplicating records). Unpinned specs (`>=`, `~=`, wildcards) are returned in `skipped` instead of silently ignored.
 - `vuln_lookup.py`: Queries `https://api.osv.dev/v1/querybatch` and `https://api.osv.dev/v1/vulns/{id}`, extracts `OSV`/`CVE`/`GHSA` IDs, computes CVSS v3.0/v3.1 base scores, filters `ECOSYSTEM`/`SEMVER` ranges to the target package (ignoring `GIT` commit hashes), caches results in `.cache/osv_cache.json`, and falls back deterministically to `data/osv_fallback.json` when offline or on network errors.
-- `triage_agent.py`: Computes package risk priorities (`Critical`, `High`, `Medium`, `Low`, `None`) from CVSS severity, RCE/prototype-pollution/deserialization impact signals, and upgrade availability. Synthesizes structured 4-section remediation reports via Google Gemini (`GEMINI_API_KEY` loaded from `.env`) and verifies all `[OSV/CVE/GHSA ID]` citations and upgrade versions via `validate_grounding()`, automatically falling back to the deterministic heuristic engine when no API key is configured or grounding fails.
+- `triage_agent.py`: Computes package risk priorities (`Critical`, `High`, `Medium`, `Low`, `None`) from CVSS severity, RCE/prototype-pollution/deserialization impact signals, and upgrade availability. Synthesizes structured 4-section remediation reports via Google Gemini (`GEMINI_API_KEY` from `.env` or Google Cloud Vertex AI ADC via `gcloud auth application-default login`) and verifies all `[OSV/CVE/GHSA ID]` citations and upgrade versions via `validate_grounding()`, automatically falling back to the deterministic heuristic engine when no credentials are configured or grounding fails.
 - `app.py`: End-to-end CLI supporting `--offline`, `--format terminal|markdown|json`, `--out <path>`, and `--model <name>`.
 - `test_triage.py`: Automated `unittest` suite covering parser edge cases, CVSS scoring, OSV extraction, mocked network/timeout fallbacks, grounding validation, and CLI exports.
 
@@ -55,13 +55,20 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Optional environment variable for live Google Gemini synthesis (never hardcode keys in source files; place in `.env`):
+Optional authentication for live Google Gemini synthesis (never hardcode keys in source files):
 
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
+- **Option A — Google Cloud Vertex AI ADC (e.g., on Kali / GCP VM):**
+  ```bash
+  gcloud auth application-default login
+  export GOOGLE_CLOUD_PROJECT=gensec-liav-dahari
+  export GOOGLE_CLOUD_LOCATION=us-central1
+  ```
+- **Option B — Gemini API Key (in `.env`):**
+  ```env
+  GEMINI_API_KEY=your_gemini_api_key_here
+  ```
 
-Without `GEMINI_API_KEY`, the agent automatically runs in deterministic offline heuristic mode.
+Without `GEMINI_API_KEY` or ADC credentials, the agent automatically runs in deterministic offline heuristic mode.
 
 ---
 

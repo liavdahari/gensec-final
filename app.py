@@ -28,11 +28,11 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from dependency_parser import parse_dependency_file  # noqa: E402
-from triage_agent import DEFAULT_GEMINI_MODEL, triage_dependencies  # noqa: E402
+from triage_agent import triage_dependencies  # noqa: E402
 from vuln_lookup import lookup_packages  # noqa: E402
 
 
-def run_triage(manifest_path, offline=False, model_name=DEFAULT_GEMINI_MODEL):
+def run_triage(manifest_path, offline=False, model_name=None):
     """Execute the full dependency parsing, OSV lookup, and AI triage pipeline."""
     packages, skipped = parse_dependency_file(manifest_path)
     findings = lookup_packages(packages, offline=offline)
@@ -182,8 +182,8 @@ def _build_arg_parser():
     )
     parser.add_argument(
         "--model",
-        default=DEFAULT_GEMINI_MODEL,
-        help=f"Gemini model name for live synthesis (default: {DEFAULT_GEMINI_MODEL})",
+        default=None,
+        help="Gemini model name for live synthesis (auto-selected per API key or Vertex AI ADC if omitted)",
     )
     return parser
 
