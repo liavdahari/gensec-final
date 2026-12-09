@@ -28,12 +28,13 @@ except ImportError:  # pragma: no cover - offline fallback still works
     types = None
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
-DEFAULT_VERTEX_MODEL = os.environ.get("GOOGLE_MODEL") or os.environ.get("VERTEX_GEMINI_MODEL") or "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+DEFAULT_VERTEX_MODEL = os.environ.get("GOOGLE_MODEL") or os.environ.get("VERTEX_GEMINI_MODEL") or "gemini-3.5-flash-lite"
 DEFAULT_VERTEX_PROJECT = "gensec-liav-dahari"
-DEFAULT_VERTEX_LOCATION = "us-central1"
+DEFAULT_VERTEX_LOCATION = "global"
 
-PRIORITY_ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "None": 4}
+# "Unknown" means no advisory data could be checked, which is not the same as safe.
+PRIORITY_ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3, "Unknown": 4, "None": 5}
 SEVERITY_TO_PRIORITY = {
     "CRITICAL": "Critical",
     "HIGH": "High",
@@ -87,6 +88,7 @@ SYSTEM_INSTRUCTION = (
     "   ## 2. Prioritized Package Findings\n"
     "   ## 3. Recommended Safe Upgrade Commands\n"
     "   ## 4. Skipped/Unpinned Package Warnings\n"
+    "4. A package with priority Unknown was never checked. Never call it safe or clean.\n"
 )
 
 
@@ -170,20 +172,26 @@ def assess_package_risk(finding):
     vulns = finding.get("vulnerabilities") or []
 
     if not vulns:
+        # No advisories only means "clean" if a data source actually answered.
+        unchecked = finding.get("source") == "unavailable"
         return {
             "ecosystem": eco,
             "name": name,
             "version": version,
-            "priority": "None",
+            "priority": "Unknown" if unchecked else "None",
             "max_cvss": None,
-            "max_severity": "NONE",
+            "max_severity": "UNKNOWN" if unchecked else "NONE",
             "advisory_count": 0,
             "impact_flags": [],
             "recommended_version": None,
             "allowed_fixed_versions": [],
             "unfixed_advisories": [],
-            "upgrade_status": "not_vulnerable",
-            "risk_rationale": "No known OSV advisories for this pinned version.",
+            "upgrade_status": "not_checked" if unchecked else "not_vulnerable",
+            "risk_rationale": (
+                "No advisory data available; this version was not checked."
+                if unchecked
+                else "No known OSV advisories for this pinned version."
+            ),
             "top_advisories": [],
             "all_advisory_ids": [],
         }
@@ -350,7 +358,8 @@ def render_offline_report(summary, prioritized_findings, upgrade_commands, skipp
             f"- **Overall Manifest Risk:** **{summary['overall_risk']}** "
             f"({summary['vulnerable_packages']}/{summary['total_packages']} pinned packages affected, "
             f"{summary['total_advisories']} total OSV advisories, "
-            f"{summary['skipped_count']} unpinned/skipped entries)."
+            f"{summary['skipped_count']} unpinned/skipped entries, "
+            f"{summary['unchecked_packages']} pinned packages not checked)."
         ),
         (
             f"- **Priority Breakdown:** Critical: {counts['Critical']}, High: {counts['High']}, "
@@ -363,6 +372,11 @@ def render_offline_report(summary, prioritized_findings, upgrade_commands, skipp
     if not prioritized_findings:
         lines.append("- No pinned packages were found in the manifest.")
     for item in prioritized_findings:
+        if item["upgrade_status"] == "not_checked":
+            lines.append(
+                f"- **Unknown — `{item['ecosystem']}:{item['name']}=={item['version']}`**: {item['risk_rationale']}"
+            )
+            continue
         if item["advisory_count"] == 0:
             lines.append(f"- **None — `{item['ecosystem']}:{item['name']}=={item['version']}`**: No known OSV advisories.")
             continue
@@ -411,13 +425,29 @@ def _load_dotenv_files():
         load_dotenv(BASE_DIR.parent / ".env", override=False)
 
 
-def _load_api_key(api_key=None):
-    """Load `GEMINI_API_KEY` from explicit argument, `.env`, or environment."""
-    if api_key:
-        return api_key.strip()
+def _load_api_key():
+    """Load `GEMINI_API_KEY` or `GOOGLE_API_KEY` from `.env` or the environment."""
     _load_dotenv_files()
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY") or ""
     return key.strip() or None
+
+
+def _vertex_requested():
+    """Return True if `GOOGLE_GENAI_USE_VERTEXAI` asks for Vertex AI."""
+    return os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in ("1", "true", "yes")
+
+
+def load_gemini_credentials():
+    """Return `(api_key, vertex_config)`; at most one of the two is set.
+
+    An API key wins unless `GOOGLE_GENAI_USE_VERTEXAI` asks for Vertex AI.
+    """
+    _load_dotenv_files()
+    if _vertex_requested():
+        vertex_cfg = _load_vertex_config()
+        return (None, vertex_cfg) if vertex_cfg else (_load_api_key(), None)
+    api_key = _load_api_key()
+    return (api_key, None) if api_key else (None, _load_vertex_config())
 
 
 def _read_gcloud_default_project(gcloud_dir):
@@ -442,17 +472,12 @@ def _load_vertex_config():
     local ADC credential files or explicit `GOOGLE_GENAI_USE_VERTEXAI` first.
     """
     _load_dotenv_files()
-    use_vertex_flag = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in (
-        "1",
-        "true",
-        "yes",
-    )
     creds_env = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
     gcloud_dir = Path(os.environ.get("CLOUDSDK_CONFIG") or (Path.home() / ".config" / "gcloud"))
     adc_file = gcloud_dir / "application_default_credentials.json"
     has_local_adc = (bool(creds_env) and Path(creds_env).is_file()) or adc_file.is_file()
 
-    if not use_vertex_flag and not has_local_adc:
+    if not _vertex_requested() and not has_local_adc:
         return None
 
     try:
@@ -539,7 +564,7 @@ def triage_dependencies(
     assessed = [assess_package_risk(item) for item in findings]
     assessed.sort(
         key=lambda p: (
-            PRIORITY_ORDER.get(p["priority"], 4),
+            PRIORITY_ORDER[p["priority"]],
             -(p["max_cvss"] if p["max_cvss"] is not None else -1.0),
             -p["advisory_count"],
             p["name"].lower(),
@@ -551,14 +576,18 @@ def triage_dependencies(
         priority_counts[item["priority"]] = priority_counts.get(item["priority"], 0) + 1
 
     overall_risk = "None"
-    for level in ("Critical", "High", "Medium", "Low"):
+    for level in ("Critical", "High", "Medium", "Low", "Unknown"):
         if priority_counts[level] > 0:
             overall_risk = level
             break
+    # Unpinned lines were never checked, so the manifest cannot be called clean.
+    if overall_risk == "None" and skipped:
+        overall_risk = "Unknown"
 
     summary = {
         "total_packages": len(assessed),
         "vulnerable_packages": sum(1 for p in assessed if p["advisory_count"] > 0),
+        "unchecked_packages": priority_counts["Unknown"],
         "skipped_count": len(skipped or []),
         "total_advisories": sum(p["advisory_count"] for p in assessed),
         "priority_counts": priority_counts,
@@ -570,22 +599,10 @@ def triage_dependencies(
     effective_key = None
     vertex_cfg = None
     if not offline:
-        _load_dotenv_files()
-        use_vertex_env = os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in (
-            "1",
-            "true",
-            "yes",
-        )
         if api_key:
             effective_key = api_key.strip()
-        elif use_vertex_env:
-            vertex_cfg = _load_vertex_config()
-            if vertex_cfg is None:
-                effective_key = _load_api_key()
         else:
-            effective_key = _load_api_key()
-            if not effective_key:
-                vertex_cfg = _load_vertex_config()
+            effective_key, vertex_cfg = load_gemini_credentials()
 
     mode = "offline_heuristic"
     used_model = None
@@ -621,7 +638,12 @@ def triage_dependencies(
             }
             target_mode = "vertexai"
         else:
-            selected_model = model_name or os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+            selected_model = (
+                model_name
+                or os.environ.get("GOOGLE_MODEL")
+                or os.environ.get("GEMINI_MODEL")
+                or DEFAULT_GEMINI_MODEL
+            )
             client_kwargs = {
                 "api_key": effective_key,
                 "http_options": types.HttpOptions(timeout=30000),
@@ -650,6 +672,10 @@ def triage_dependencies(
                     f"versions={grounding['unverified_versions']})"
                 )
 
+            # State unchecked packages ourselves instead of relying on the model.
+            unchecked = [f"`{p['name']}=={p['version']}`" for p in assessed if p["priority"] == "Unknown"]
+            if unchecked:
+                candidate_text = f"**Not checked (no advisory data):** {', '.join(unchecked)}\n\n{candidate_text}"
             report_markdown = candidate_text
             mode = target_mode
             used_model = selected_model
@@ -682,7 +708,7 @@ def _build_arg_parser():
     parser.add_argument(
         "--model",
         default=None,
-        help="Gemini model name (defaults by backend: gemini-flash-lite-latest or gemini-2.5-flash)",
+        help="Gemini model name (default: GOOGLE_MODEL or gemini-3.5-flash-lite)",
     )
     return parser
 

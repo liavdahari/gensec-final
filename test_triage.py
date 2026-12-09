@@ -1,5 +1,6 @@
 """Automated unit and integration tests for the Vulnerable Dependency Triage Agent."""
 
+import asyncio
 import json
 import os
 import sys
@@ -10,6 +11,8 @@ from types import SimpleNamespace
 from unittest import mock
 
 import requests
+from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
 FINAL_DIR = Path(__file__).resolve().parent
 if str(FINAL_DIR) not in sys.path:
@@ -17,6 +20,8 @@ if str(FINAL_DIR) not in sys.path:
 
 import app  # noqa: E402
 import dependency_parser as dp  # noqa: E402
+import mcp_client  # noqa: E402
+import mcp_server  # noqa: E402
 import triage_agent as ta  # noqa: E402
 import vuln_lookup as vl  # noqa: E402
 
@@ -394,7 +399,7 @@ class TestTriageAndPipeline(unittest.TestCase):
         self.assertIsNotNone(cfg)
         self.assertIs(cfg["credentials"], fake_creds)
         self.assertEqual(cfg["project"], "custom-gcp-proj")
-        self.assertEqual(cfg["location"], "us-central1")
+        self.assertEqual(cfg["location"], "global")
 
     def test_end_to_end_cli_exports_markdown_and_json(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -415,6 +420,55 @@ class TestTriageAndPipeline(unittest.TestCase):
                 [p["name"] for p in payload["prioritized_findings"]],
                 ["react-server-dom-webpack", "minimist", "lodash"],
             )
+
+
+class TestUncheckedVerdict(unittest.TestCase):
+    """Missing advisory data must never be reported as safe."""
+
+    def test_unavailable_package_is_unknown_not_safe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            finding = vl.lookup_package("PyPI", "django", "1.11.0", offline=True, cache_path=Path(tmp) / "c.json")
+        result = ta.triage_dependencies([finding], offline=True)
+        self.assertEqual(result["summary"]["overall_risk"], "Unknown")
+        self.assertEqual(result["summary"]["unchecked_packages"], 1)
+        self.assertEqual(result["prioritized_findings"][0]["upgrade_status"], "not_checked")
+        self.assertNotIn("No known OSV advisories", result["report_markdown"])
+
+    def test_manifest_with_only_skipped_lines_is_unknown(self):
+        result = ta.triage_dependencies([], skipped=["flask>=2.0"], offline=True)
+        self.assertEqual(result["summary"]["overall_risk"], "Unknown")
+
+
+class TestMcp(unittest.TestCase):
+    """Tests for the MCP server tools and the client's citation check."""
+
+    @staticmethod
+    def _call(tool, arguments):
+        """Call a server tool through an in-memory MCP client."""
+
+        async def run():
+            async with Client(mcp_server.mcp) as client:
+                return (await client.call_tool(tool, arguments)).data
+
+        with mock.patch.dict(os.environ, {"TRIAGE_WORKSPACE": str(FINAL_DIR)}):
+            return asyncio.run(run())
+
+    def test_triage_manifest_tool(self):
+        data = self._call("triage_manifest", {"manifest_path": "samples/package-lock.json", "offline": True})
+        self.assertEqual(data["summary"]["overall_risk"], "Critical")
+        self.assertEqual(data["packages"][0]["name"], "react-server-dom-webpack")
+
+    def test_tools_reject_paths_outside_workspace_and_bad_ecosystem(self):
+        with self.assertRaises(ToolError):
+            self._call("list_dependencies", {"manifest_path": "../../secrets.txt"})
+        with self.assertRaises(ToolError):
+            self._call("check_package", {"ecosystem": "Cargo", "name": "x", "version": "1"})
+
+    def test_client_flags_ids_that_no_tool_returned(self):
+        unverified = mcp_client.find_unverified_ids(
+            "See CVE-2020-1747 and CVE-2099-0001.", ['{"cve_ids": ["CVE-2020-1747"]}']
+        )
+        self.assertEqual(unverified, ["CVE-2099-0001"])
 
 
 if __name__ == "__main__":

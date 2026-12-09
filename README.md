@@ -41,6 +41,8 @@ An automated dependency vulnerability scanner and AI-powered remediation triage 
 - `vuln_lookup.py`: Queries `https://api.osv.dev/v1/querybatch` and `https://api.osv.dev/v1/vulns/{id}`, extracts `OSV`/`CVE`/`GHSA` IDs, computes CVSS v3.0/v3.1 base scores, filters `ECOSYSTEM`/`SEMVER` ranges to the target package (ignoring `GIT` commit hashes), caches results in `.cache/osv_cache.json`, and falls back deterministically to `data/osv_fallback.json` when offline or on network errors.
 - `triage_agent.py`: Computes package risk priorities (`Critical`, `High`, `Medium`, `Low`, `None`) from CVSS severity, RCE/prototype-pollution/deserialization impact signals, and upgrade availability. Synthesizes structured 4-section remediation reports via Google Gemini (`GEMINI_API_KEY` from `.env` or Google Cloud Vertex AI ADC via `gcloud auth application-default login`) and verifies all `[OSV/CVE/GHSA ID]` citations and upgrade versions via `validate_grounding()`, automatically falling back to the deterministic heuristic engine when no credentials are configured or grounding fails.
 - `app.py`: End-to-end CLI supporting `--offline`, `--format terminal|markdown|json`, `--out <path>`, and `--model <name>`.
+- `mcp_server.py`: FastMCP stdio server exposing `list_dependencies`, `check_package`, and `triage_manifest`. Manifest paths are confined to the directory the client was started from.
+- `mcp_client.py`: LangChain agent in which Gemini chooses which MCP tools to call. It prints each tool call and warns about advisory IDs that no tool returned.
 - `test_triage.py`: Automated `unittest` suite covering parser edge cases, CVSS scoring, OSV extraction, mocked network/timeout fallbacks, grounding validation, and CLI exports.
 
 ---
@@ -61,7 +63,8 @@ Optional authentication for live Google Gemini synthesis (never hardcode keys in
   ```bash
   gcloud auth application-default login
   export GOOGLE_CLOUD_PROJECT=gensec-liav-dahari
-  export GOOGLE_CLOUD_LOCATION=us-central1
+  export GOOGLE_CLOUD_LOCATION=global
+  export GOOGLE_GENAI_USE_VERTEXAI=true   # use ADC even if an API key is also set
   ```
 - **Option B — Gemini API Key (in `.env`):**
   ```env
@@ -90,6 +93,12 @@ python app.py samples/package-lock.json --offline
 ```bash
 python app.py samples/requirements.txt --offline --format markdown --out triage_report.md
 python app.py samples/package-lock.json --offline --format json --out triage_report.json
+```
+
+### Agent over MCP (Gemini chooses the tools)
+```bash
+python mcp_client.py
+python mcp_client.py "Scan samples/package-lock.json. What should I fix first?"
 ```
 
 ### Run Automated Tests
@@ -121,6 +130,8 @@ pytest test_triage.py -v
 ---
 
 ## Known Limitations
+- **Unknown Is Not Safe:** A package with no available advisory data, or a manifest with only unpinned lines, is reported as `Unknown`.
+- **Agent Answer Checking:** The MCP client checks advisory IDs only; version numbers in its free-text answers are not verified.
 - **Exact Pin Requirement:** `dependency_parser.py` only looks up exact `==` PyPI pins and `package-lock.json` (`lockfileVersion` 2 or 3) packages; version ranges (`>=`, `~=`) and `lockfileVersion` 1 lockfiles are intentionally skipped/rejected rather than guessed.
 - **No Transitive Resolution on `requirements.txt`:** Only packages explicitly declared in `requirements.txt` are checked unless a frozen lockfile is provided.
 - **Offline Fallback Scope:** `data/osv_fallback.json` caches advisories for the sample manifests; arbitrary unseen packages require live OSV.dev connectivity on first lookup.

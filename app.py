@@ -106,6 +106,7 @@ def _render_rich(console, result, summary, mode_label, sources):
             f"[bold]Overall Risk:[/bold] {summary['overall_risk']} | "
             f"[bold]Vulnerable:[/bold] {summary['vulnerable_packages']}/{summary['total_packages']} packages | "
             f"[bold]Advisories:[/bold] {summary['total_advisories']} | "
+            f"[bold]Not checked:[/bold] {summary['unchecked_packages']} | "
             f"[bold]Skipped:[/bold] {summary['skipped_count']}\n"
             f"[bold]Triage Mode:[/bold] {mode_label} | [bold]OSV Source:[/bold] {sources} | "
             f"[bold]Grounding Passed:[/bold] {result['grounding']['grounding_passed']}",
@@ -128,9 +129,8 @@ def _render_rich(console, result, summary, mode_label, sources):
 
     for item in result["prioritized_findings"]:
         cvss_str = f"{item['max_cvss']:.1f}" if item["max_cvss"] is not None else item["max_severity"]
-        fix_str = item["recommended_version"] or (
-            "None (not vulnerable)" if item["advisory_count"] == 0 else "No fix in OSV"
-        )
+        no_fix_labels = {"not_vulnerable": "None (not vulnerable)", "not_checked": "Not checked"}
+        fix_str = item["recommended_version"] or no_fix_labels.get(item["upgrade_status"], "No fix in OSV")
         table.add_row(
             item["priority"],
             item["ecosystem"],
